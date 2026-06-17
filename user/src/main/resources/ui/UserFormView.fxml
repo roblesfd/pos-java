@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="org.fernandodev.controller.UserFormController">
+
+    <VBox spacing="12"
+          alignment="CENTER"
+          maxWidth="420"
+          styleClass="card">
+
+        <Label text="Registro de Usuario"
+               styleClass="form-title"/>
+
+        <TextField fx:id="usernameField"
+                   promptText="Nombre de usuario"
+                   styleClass="form-input"/>
+
+        <TextField fx:id="nameField"
+                   promptText="Nombre"
+                   styleClass="form-input"/>
+
+        <TextField fx:id="paternalLastNameField"
+                   promptText="Apellido paterno"
+                   styleClass="form-input"/>
+
+        <TextField fx:id="maternalLastNameField"
+                   promptText="Apellido materno"
+                   styleClass="form-input"/>
+
+        <PasswordField fx:id="passwordField"
+                   promptText="Contraseña"
+                   styleClass="form-input"/>
+
+        <HBox spacing="16" alignment="CENTER_RIGHT">
+            <ComboBox fx:id="roleComboBox"
+                      promptText="Rol"
+                      styleClass="form-input"/>
+
+            <CheckBox fx:id="activeCheckBox"
+                      text="Activo"
+                      styleClass="form-check-box"/>
+        </HBox>
+
+        <Button text="Guardar"
+                onAction="#save"
+                styleClass="form-button"
+                maxWidth="Infinity"
+        />
+    </VBox>
+</StackPane>

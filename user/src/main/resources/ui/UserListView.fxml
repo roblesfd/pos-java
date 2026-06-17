@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.fernandodev.controller.UserListController"
+            styleClass="root">
+
+    <center>
+        <VBox spacing="20"
+              maxWidth="1000"
+              styleClass="card">
+
+            <Label text="Usuarios"
+                   styleClass="form-title"/>
+
+            <HBox spacing="10">
+                <TextField fx:id="searchField"
+                           promptText="Buscar usuario..."
+                           styleClass="form-input"/>
+                <Button text="Buscar"
+                        styleClass="form-button"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Nuevo Usuario"
+                        onAction="#createUser"
+                        styleClass="form-button"/>
+            </HBox>
+            <TableView fx:id="userTable"
+                       VBox.vgrow="ALWAYS"
+                       HBox.hgrow="ALWAYS"
+                       styleClass="user-table">
+                <columns>
+                    <TableColumn fx:id="usernameColumn"
+                                 text="Usuario"/>
+                    <TableColumn fx:id="nameColumn"
+                                 text="Nombre"/>
+                    <TableColumn fx:id="lastNameColumn"
+                                 text="Apellidos"/>
+                    <TableColumn fx:id="roleColumn"
+                                 text="Rol"/>
+                    <TableColumn fx:id="statusColumn"
+                                 text="Estado"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
