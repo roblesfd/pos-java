@@ -5,6 +5,7 @@ import javafx.scene.control.*;
 import org.fernandodev.model.User;
 import org.fernandodev.model.enums.UserRole;
 import org.fernandodev.service.UserService;
+import org.fernandodev.ui.AlertGenerator;
 
 public class UserFormController {
 
@@ -62,6 +63,23 @@ public class UserFormController {
             user = new User();
         }
 
+        if (usernameField.getText() == null
+                || usernameField.getText().isBlank()
+                || passwordField.getText() == null
+                || passwordField.getText().isBlank()
+                || nameField.getText() == null
+                || nameField.getText().isBlank()
+                || paternalLastNameField.getText() == null
+                || paternalLastNameField.getText().isBlank()
+                || roleComboBox.getValue() == null) {
+
+            AlertGenerator.generateWarning(
+                    "Campos incompletos",
+                    "Complete todos los campos obligatorios.");
+
+            return;
+        }
+
         user.setUsername(usernameField.getText());
         user.setPasswordHash(passwordField.getText());
         user.setName(nameField.getText());
@@ -71,5 +89,17 @@ public class UserFormController {
         user.setActive(activeCheckBox.isSelected());
 
         userService.create(user);
+
+        usernameField.clear();
+        passwordField.clear();
+        nameField.clear();
+        paternalLastNameField.clear();
+        maternalLastNameField.clear();
+        roleComboBox.setValue(null);
+        activeCheckBox.setSelected(false);
+
+        AlertGenerator.generateSuccessOperation(
+                "Operación exitosa",
+                "Se ha guardado el usuario.");
     }
 }

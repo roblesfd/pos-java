@@ -13,15 +13,13 @@
               maxWidth="1000"
               styleClass="card">
 
-            <Label text="Usuarios"
+            <Label text="Gestión de Usuarios"
                    styleClass="form-title"/>
 
             <HBox spacing="10">
                 <TextField fx:id="searchField"
                            promptText="Buscar usuario..."
                            styleClass="form-input"/>
-                <Button text="Buscar"
-                        styleClass="form-button"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Button text="Nuevo Usuario"
                         onAction="#createUser"
@@ -32,6 +30,8 @@
                        HBox.hgrow="ALWAYS"
                        styleClass="user-table">
                 <columns>
+                    <TableColumn fx:id="idColumn"
+                                 text="ID"/>
                     <TableColumn fx:id="usernameColumn"
                                  text="Usuario"/>
                     <TableColumn fx:id="nameColumn"

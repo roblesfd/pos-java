@@ -5,12 +5,8 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.fernandodev.config.ConfigController;
 import org.fernandodev.config.JpaConfig;
-import org.fernandodev.controller.ChangePasswordController;
-import org.fernandodev.controller.UserFormController;
-import org.fernandodev.infrastructure.persistence.UserRepositoryHib;
-import org.fernandodev.repository.UserRepository;
-import org.fernandodev.service.UserService;
 
 import java.util.Objects;
 
@@ -20,10 +16,7 @@ public class MainApp extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/ui/ChangerPasswordView.fxml")
-        );
-
+        FXMLLoader loader = ConfigController.createFXMLLoader("UserListView");
 
         Scene scene = new Scene(loader.load(), 400, 500);
         scene.getStylesheets().add(
@@ -32,11 +25,9 @@ public class MainApp extends Application {
                         .toExternalForm()
         );
 
-        em = JpaConfig.start().createEntityManager();
-
-        UserRepository repository = new UserRepositoryHib(em);
-        UserFormController controller = loader.getController();
-        controller.setUserService(new UserService(repository));
+        // ConfigController.configUserFormController(em, loader);
+        //ConfigController.configChangePasswordController(em, loader);
+        ConfigController.configUserListController(em, loader);
 
         stage.setScene(scene);
         stage.show();
